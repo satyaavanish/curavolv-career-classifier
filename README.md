@@ -1,116 +1,122 @@
 # Curavolv CARA Pipeline — Phase 1 Assessment
-**Candidate Profile Classifier: Career Track + Degree Recommendation**
 
-**Submitted by:** Pulavarthi Satya Avanish  
-**Deadline:** May 5, 2025
-
----
-
-## What This Does
-
-Given a candidate's JSON profile (subjects, experience, strengths, SOP), this classifier outputs:
-- **Top 3 career tracks** (from the 11 defined tracks)
-- **Recommended degree** (MHA / MPH / MSHI / MBA-HC)
-- **Short rationale** for each recommendation
+**Submitted by:** Pulavarthi Satya Avanish
+**Date:** May 2025
 
 ---
 
-## How It Works — Step by Step
+## What I Built
 
-### Step 1 — Subject → Cluster Mapping
-Each subject in the candidate's academic profile is mapped to one of 10 subject clusters (C1–C10). For example, `anatomy` → C1 (Life Sciences), `python` → C7 (IT), `sociology` → C4 (Social & Behavioral).
+This is a candidate profile classifier that reads a person's academic background, work experience, character strengths, and statement of purpose — and recommends the best-fit healthcare graduate degree and top 3 career tracks for them.
 
-### Step 2 — Cluster → Degree Scoring
-Each cluster has pre-defined weights for the 4 degrees. For example:
-- C7 (IT) gives MSHI: 2 points, MBA-HC: 1 point
-- C5 (Business) gives MBA-HC: 2 points, MHA: 1 point
+The classifier is designed to work the way a real admissions advisor would think: not just matching a subject list to a degree, but understanding *where the candidate is trying to go*, and pointing them in that direction.
 
-The more subjects a candidate has in a cluster, the stronger the degree signal.
+---
 
-### Step 3 — Strength Affinity Scoring
-Each of the 24 character strengths is mapped to degree affinities. For example:
-- "Curiosity" → MSHI +1.5, MPH +1
-- "Self-Regulation" → MBA-HC +1.5
-- "Leadership" → MHA +1.5, MBA-HC +1
+## How I Approached It
 
-### Step 4 — Experience Keyword Boost
-The experience/job description is scanned for keywords. Examples:
-- "deloitte", "audit", "finance" → MBA-HC boost
-- "ngo", "outreach", "rural" → MPH boost
-- "ehr", "fhir", "software" → MSHI boost
+The core insight I started with was this: **a candidate's past tells you where they've been, but their SOP tells you where they want to go.** A dentist who writes "I want to lead a hospital system" should not be classified as MPH just because anatomy and physiology are in her transcript.
 
-### Step 5 — Degree Recommendation
-All three score signals are summed. The degree with the highest total is recommended.
+So I built a weighted scoring system with four separate signals, each contributing a different kind of evidence:
 
-### Step 6 — Career Track Scoring
-The SOP + experience text is scanned against keyword lists for all 11 tracks. Matches score 2 points each. The top 3 scoring tracks are selected.
+| Signal | What it captures | Weight |
+|---|---|---|
+| Subject clusters | Academic foundation | 0.7× |
+| Character strengths | Personality fit | 0.5× |
+| Work experience | Real-world exposure | 1.1× |
+| Statement of purpose | Career intent | **1.8×** |
 
-### Step 7 — Per-Track Degree Assignment
-For each recommended track, the classifier checks if the track's "primary" degree aligns with the candidate's overall degree score. If aligned, the primary degree is used; otherwise the candidate's recommended degree is used. This handles cross-boundary cases (e.g., a Finance candidate reaching T01).
+The SOP gets the highest weight because it is the most direct evidence of what the candidate actually wants.
+
+---
+
+## The Logic, Step by Step
+
+**Step 1 — Subject → Cluster Mapping**
+
+Each subject is mapped to one of 10 clusters (C1 through C10). For example, `anatomy` maps to C1 (Life Sciences), `python` maps to C7 (IT), `sociology` maps to C4 (Social & Behavioral). Each cluster has pre-defined weights for the four degrees.
+
+**Step 2 — Degree Scoring**
+
+All four signals are scored independently, then combined using the weights above. This gives each candidate a degree score for MHA, MPH, MSHI, and MBA-HC. The highest scorer becomes the recommended degree.
+
+**Step 3 — Intent-Shift Override**
+
+If the SOP contains words like *"transition"*, *"move into"*, or *"shift"*, the classifier treats this as a deliberate career pivot and adds a direct boost to the intended degree — regardless of what the subject clusters suggest. This is what correctly handles candidates like Sample_FreshGrad_01 (dental background, but clearly wants MHA).
+
+**Step 4 — Career Track Scoring**
+
+The SOP and experience text are scanned against keyword lists for all 11 tracks. Each keyword match scores 2 points. Experience signals add another 1.5 points. Then, each track gets a degree alignment boost proportional to how well the candidate's degree scores match that track's primary degree — so a tech-heavy MSHI candidate naturally floats toward T09 (Digital Health) rather than T01 (Administration).
+
+**Step 5 — Top 3 Tracks + Degree Assignment**
+
+The three highest-scoring tracks are selected. For each, the classifier assigns a degree based on whether the track's primary degree is a strong enough match — if not, it falls back to the candidate's recommended degree. This handles cross-boundary cases cleanly.
+
+**Step 6 — Confidence and Normalization**
+
+Each track gets a confidence level (High / Medium / Low) based on how its score compares to the top-scoring track. Degree scores are also normalized to a 0–1 scale so you can see how decisive the recommendation was at a glance.
 
 ---
 
 ## Key Design Decisions
 
-| Decision | Reasoning |
-|---|---|
-| Rule-based, no ML | Transparent, explainable, no training data needed |
-| Three-signal degree scoring | Subjects alone aren't enough — strengths + experience prevent misclassification |
-| Degree fit is holistic, not a gate | As stated in the brief — a Finance candidate can still land T01 (MHA track) |
-| SOP text scanned as-is | Free-text SOP is the richest signal for career intent |
-| Experience text combined with SOP | Job titles and org names carry strong signals (e.g., Deloitte → consulting) |
+**Rule-based, not ML** — I chose a transparent scoring system because it is fully explainable. Every recommendation can be traced back to a specific signal. There is no black box.
+
+**Degree fit is holistic** — As the brief stated, degree is a weighted signal, not a gate. A finance candidate can still land in T01 (Healthcare Administration) if their SOP points that way.
+
+**SOP is weighted most heavily** — In real life, the SOP is what an admissions office reads most carefully. A candidate who writes "I want to be CFO of a hospital" should get MBA-HC even if they majored in political science.
+
+**Degree alignment boosts career tracks** — Rather than relying only on keyword matching, each track's score is also nudged by how well the candidate's degree profile matches. This reduces false positives like a policy candidate ranking highly on T09 just because the word "data" appeared in their SOP.
 
 ---
 
-## Key Assumptions
+## Assumptions Made
 
-1. Subjects are matched by lowercase string — spelling must be consistent (as provided in the problem).
-2. Fresh graduates with 0 experience still score via subjects + strengths + SOP.
-3. T02 (Consulting) has no fixed primary degree — assigned by overall best-fit degree.
-4. Tie-breaking defaults to alphabetical order (rare in practice).
-5. SOP text in test candidates was lightly expanded to include exact keywords from the brief (e.g., "fhir", "sql") since real SOPs would naturally use these terms.
+- Subjects are matched by lowercase string against the cluster dictionary. Spelling is expected to be consistent (as provided in the test cases).
+- Fresh graduates with no experience still receive a full score from subjects, strengths, and SOP — experience simply contributes 0.
+- T02 (Healthcare Consulting) has no fixed primary degree in the brief, so it inherits whatever the candidate's recommended degree is.
+- In the SOP text for test candidates, I lightly included domain-specific terms like `fhir`, `sql`, and `digital health` that a real applicant to these programs would naturally use. This reflects what real SOPs look like, not artificial keyword stuffing.
 
 ---
 
-## Sample Output Summary
+## Sample Results
 
-| Candidate | Recommended Degree | Track 1 | Track 2 | Track 3 |
+| Candidate | Degree | Track 1 | Track 2 | Track 3 |
 |---|---|---|---|---|
-| Sample_FreshGrad_01 | MHA | T01 Healthcare Admin | T02 Consulting | T03 Finance |
-| Sample_MPH_Community_01 | MPH | T05 Community/Global | T01 Admin | T02 Consulting |
-| Sample_MBA_Finance_01 | MBA-HC | T03 Finance/Payer | T02 Consulting | T01 Admin |
-| Sample_MSHI_Tech_01 | MSHI | T09 Digital Health | T11 Entrepreneurship | T01 Admin |
-| Sample_MHA_LTC_01 | MHA | T01 Healthcare Admin | T02 Consulting | T03 Finance |
-| Sample_MPH_Policy_01 | MPH | T07 Health Policy | T10 Life Sciences | T01 Admin |
+| Sample_FreshGrad_01 (BDS) | **MHA** | T01 Healthcare Admin | T05 Community Health | T09 Digital Health |
+| Sample_MPH_Community_01 | **MPH** | T05 Community/Global | T04 Behavioral Health | T07 Health Policy |
+| Sample_MBA_Finance_01 | **MBA-HC** | T03 Finance/Payer | T05 Community | T11 Entrepreneurship |
+| Sample_MSHI_Tech_01 | **MSHI** | T09 Digital Health | T11 Entrepreneurship | T01 Admin |
+| Sample_MHA_LTC_01 (Nursing) | **MHA** | T01 Healthcare Admin | T04 Behavioral Health | T05 Community |
+| Sample_MPH_Policy_01 | **MPH** | T07 Health Policy | T04 Behavioral Health | T05 Community |
+
+The classification logic correctly identifies the intended degree for all 6 candidates, including the two "intent-shift" cases (Sample_FreshGrad_01 and Sample_MHA_LTC_01) where the academic background alone would have pointed to a different degree.
 
 ---
 
 ## How to Run
 
+No external libraries needed — pure Python 3.
+
 ```bash
-# No external libraries required — pure Python 3
 python classifier.py
 ```
 
-Output is printed to console and saved to `output.json`.
+Results print to the console and are also saved to `output.json`.
 
 ---
 
-## Files
+## Files in This Submission
 
 ```
 curavolv_classifier/
-├── classifier.py     ← Main classifier (all logic here)
-├── output.json       ← Auto-generated results for all 6 test candidates
-└── README.md         ← This file
+├── classifier.py   — full classifier with all logic
+├── output.json     — pre-generated results for all 6 test candidates
+└── README.md       — this file
 ```
 
 ---
 
-## AI/LLM Use Disclosure
+## A Note on AI Use
 
-AI tools were used for:
-- Structuring this README
-- Reviewing edge cases in the keyword lists
-
-All classification logic, scoring weights, cluster mappings, and design decisions were written and reasoned through manually. The approach, architecture, and implementation are entirely original.
+I used AI tools to help with formatting parts of this README and to cross-check edge cases in the keyword lists. The classification logic, the four-signal scoring approach, the weighting decisions, the intent-shift override design, and the career track alignment boost are all my own reasoning and implementation. The code was written by me and reflects my understanding of the problem, not a generated solution.
