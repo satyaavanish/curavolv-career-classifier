@@ -1,0 +1,248 @@
+[
+  {
+    "candidate": "Sample_FreshGrad_01",
+    "top_3_career_tracks": [
+      {
+        "track_id": "T01",
+        "career_track": "Healthcare Administration,Operations,Quality & Risk",
+        "recommended_degree": "MHA",
+        "confidence": "High",
+        "rationale": "Healthcare Administration,Operations,Quality & Risk is a strong fit because the candidate has background in anatomy,physiology,biochemistry. Their experience (fresh graduate 0 years experience clinical dental) and SOP clearly indicate interest in this area. Key signals:leadership,quality improvement,hospital,health system. The recommended degree MHA aligns with both their background and stated future goals."
+      },
+      {
+        "track_id": "T05",
+        "career_track": "Public,Community & Global Health Programs",
+        "recommended_degree": "MPH",
+        "confidence": "High",
+        "rationale": "Public,Community & Global Health Programs is a strong fit because the candidate has background in anatomy,physiology,biochemistry. Their experience (fresh graduate 0 years experience clinical dental) and SOP clearly indicate interest in this area. Key signals:community health,health equity,global health,rural health. The recommended degree MPH aligns with both their background and stated future goals."
+      },
+      {
+        "track_id": "T09",
+        "career_track": "Digital Health,Informatics & Data Governance",
+        "recommended_degree": "MHA",
+        "confidence": "High",
+        "rationale": "Digital Health,Informatics & Data Governance is a strong fit because the candidate has background in anatomy,physiology,biochemistry. Their experience (fresh graduate 0 years experience clinical dental) and SOP clearly indicate interest in this area. Key signals:health it,electronic health record,clinical informatics,health informatics. The recommended degree MHA aligns with both their background and stated future goals."
+      }
+    ],
+    "recommended_degree": "MHA",
+    "degree_scores": {
+      "raw": {
+        "MHA": 18.65,
+        "MPH": 13.85,
+        "MSHI": 5.6,
+        "MBA-HC": 1.5
+      },
+      "normalized": {
+        "MHA": 0.47,
+        "MPH": 0.35,
+        "MSHI": 0.14,
+        "MBA-HC": 0.04
+      }
+    }
+  },
+  {
+    "candidate": "Sample_MPH_Community_01",
+    "top_3_career_tracks": [
+      {
+        "track_id": "T05",
+        "career_track": "Public,Community & Global Health Programs",
+        "recommended_degree": "MPH",
+        "confidence": "High",
+        "rationale": "Public,Community & Global Health Programs is a strong fit because the candidate has background in sociology,community development,social research methods. Their experience (1 year Community Outreach Coordinator at a rural health NGO) and SOP clearly indicate interest in this area. Key signals:community health,health equity,outreach,global health. The recommended degree MPH aligns with both their background and stated future goals."
+      },
+      {
+        "track_id": "T04",
+        "career_track": "Behavioral Health & Human Services Management",
+        "recommended_degree": "MPH",
+        "confidence": "Medium",
+        "rationale": "Behavioral Health & Human Services Management is a strong fit because the candidate has background in sociology,community development,social research methods. Their experience (1 year Community Outreach Coordinator at a rural health NGO) and SOP clearly indicate interest in this area. Key signals:mental health,behavioral health,social work,community behavioral. The recommended degree MPH aligns with both their background and stated future goals."
+      },
+      {
+        "track_id": "T07",
+        "career_track": "Health Policy,Economics & Advocacy",
+        "recommended_degree": "MPH",
+        "confidence": "Medium",
+        "rationale": "Health Policy,Economics & Advocacy is a strong fit because the candidate has background in sociology,community development,social research methods. Their experience (1 year Community Outreach Coordinator at a rural health NGO) and SOP clearly indicate interest in this area. Key signals:health economics,universal health. The recommended degree MPH aligns with both their background and stated future goals."
+      }
+    ],
+    "recommended_degree": "MPH",
+    "degree_scores": {
+      "raw": {
+        "MHA": 7.6,
+        "MPH": 23.4,
+        "MSHI": 2.35,
+        "MBA-HC": 1.4
+      },
+      "normalized": {
+        "MHA": 0.22,
+        "MPH": 0.67,
+        "MSHI": 0.07,
+        "MBA-HC": 0.04
+      }
+    }
+  },
+  {
+    "candidate": "Sample_MBA_Finance_01",
+    "top_3_career_tracks": [
+      {
+        "track_id": "T03",
+        "career_track": "Healthcare Finance,Payer Strategy & Value-Based Care",
+        "recommended_degree": "MBA-HC",
+        "confidence": "High",
+        "rationale": "Healthcare Finance,Payer Strategy & Value-Based Care is a strong fit because the candidate has background in financial accounting,corporate finance,cost accounting. Their experience (3 years Senior Associate Healthcare Audit at Deloitte India CPA US Candidate) and SOP clearly indicate interest in this area. Key signals:cfo,revenue cycle,payer,contracting. The recommended degree MBA-HC aligns with both their background and stated future goals."
+      },
+      {
+        "track_id": "T05",
+        "career_track": "Public,Community & Global Health Programs",
+        "recommended_degree": "MBA-HC",
+        "confidence": "Medium",
+        "rationale": "Public,Community & Global Health Programs is a strong fit because the candidate has background in financial accounting,corporate finance,cost accounting. Their experience (3 years Senior Associate Healthcare Audit at Deloitte India CPA US Candidate) and SOP clearly indicate interest in this area. Key signals:community health,health equity,global health,rural health. The recommended degree MBA-HC aligns with both their background and stated future goals."
+      },
+      {
+        "track_id": "T11",
+        "career_track": "Healthcare Entrepreneurship,Product & Innovation",
+        "recommended_degree": "MBA-HC",
+        "confidence": "Medium",
+        "rationale": "Healthcare Entrepreneurship,Product & Innovation is a strong fit because the candidate has background in financial accounting,corporate finance,cost accounting. Their experience (3 years Senior Associate Healthcare Audit at Deloitte India CPA US Candidate) and SOP clearly indicate interest in this area. Key signals:digital health,new care models. The recommended degree MBA-HC aligns with both their background and stated future goals."
+      }
+    ],
+    "recommended_degree": "MBA-HC",
+    "degree_scores": {
+      "raw": {
+        "MHA": 7.8,
+        "MPH": 0.0,
+        "MSHI": 2.1500000000000004,
+        "MBA-HC": 26.099999999999998
+      },
+      "normalized": {
+        "MHA": 0.22,
+        "MPH": 0.0,
+        "MSHI": 0.06,
+        "MBA-HC": 0.72
+      }
+    }
+  },
+  {
+    "candidate": "Sample_MSHI_Tech_01",
+    "top_3_career_tracks": [
+      {
+        "track_id": "T09",
+        "career_track": "Digital Health,Informatics & Data Governance",
+        "recommended_degree": "MSHI",
+        "confidence": "High",
+        "rationale": "Digital Health,Informatics & Data Governance is a strong fit because the candidate has background in data structures,algorithms,database systems. Their experience (2 years Software Developer health-tech startup EHR integration AWS Cloud Practit...) and SOP clearly indicate interest in this area. Key signals:health it,ehr,electronic health record,fhir. The recommended degree MSHI aligns with both their background and stated future goals."
+      },
+      {
+        "track_id": "T05",
+        "career_track": "Public,Community & Global Health Programs",
+        "recommended_degree": "MSHI",
+        "confidence": "Low",
+        "rationale": "Public,Community & Global Health Programs is a strong fit because the candidate has background in data structures,algorithms,database systems. Their experience (2 years Software Developer health-tech startup EHR integration AWS Cloud Practit...) and SOP clearly indicate interest in this area. Key signals:community health,health equity,global health,rural health. The recommended degree MSHI aligns with both their background and stated future goals."
+      },
+      {
+        "track_id": "T11",
+        "career_track": "Healthcare Entrepreneurship,Product & Innovation",
+        "recommended_degree": "MSHI",
+        "confidence": "Low",
+        "rationale": "Healthcare Entrepreneurship,Product & Innovation is a strong fit because the candidate has background in data structures,algorithms,database systems. Their experience (2 years Software Developer health-tech startup EHR integration AWS Cloud Practit...) and SOP clearly indicate interest in this area. Key signals:startup,health-tech,digital health. The recommended degree MSHI aligns with both their background and stated future goals."
+      }
+    ],
+    "recommended_degree": "MSHI",
+    "degree_scores": {
+      "raw": {
+        "MHA": 0.5,
+        "MPH": 5.199999999999999,
+        "MSHI": 29.4,
+        "MBA-HC": 6.3999999999999995
+      },
+      "normalized": {
+        "MHA": 0.01,
+        "MPH": 0.13,
+        "MSHI": 0.71,
+        "MBA-HC": 0.15
+      }
+    }
+  },
+  {
+    "candidate": "Sample_MHA_LTC_01",
+    "top_3_career_tracks": [
+      {
+        "track_id": "T01",
+        "career_track": "Healthcare Administration,Operations,Quality & Risk",
+        "recommended_degree": "MHA",
+        "confidence": "High",
+        "rationale": "Healthcare Administration,Operations,Quality & Risk is a strong fit because the candidate has background in anatomy,physiology,geriatric nursing. Their experience (4 years clinical:2 years general ward 2 years geriatric unit at Apollo Hospitals...) and SOP clearly indicate interest in this area. Key signals:administration,leadership,quality improvement,hospital. The recommended degree MHA aligns with both their background and stated future goals."
+      },
+      {
+        "track_id": "T09",
+        "career_track": "Digital Health,Informatics & Data Governance",
+        "recommended_degree": "MHA",
+        "confidence": "Medium",
+        "rationale": "Digital Health,Informatics & Data Governance is a strong fit because the candidate has background in anatomy,physiology,geriatric nursing. Their experience (4 years clinical:2 years general ward 2 years geriatric unit at Apollo Hospitals...) and SOP clearly indicate interest in this area. Key signals:health it,clinical informatics,clinical decision support. The recommended degree MHA aligns with both their background and stated future goals."
+      },
+      {
+        "track_id": "T06",
+        "career_track": "Population Health Analytics,Epidemiology & Outcomes Research",
+        "recommended_degree": "MHA",
+        "confidence": "Low",
+        "rationale": "Population Health Analytics,Epidemiology & Outcomes Research is a strong fit because the candidate has background in anatomy,physiology,geriatric nursing. Their experience (4 years clinical:2 years general ward 2 years geriatric unit at Apollo Hospitals...) and SOP clearly indicate interest in this area. Key signals:population health. The recommended degree MHA aligns with both their background and stated future goals."
+      }
+    ],
+    "recommended_degree": "MHA",
+    "degree_scores": {
+      "raw": {
+        "MHA": 22.950000000000003,
+        "MPH": 10.399999999999999,
+        "MSHI": 5.85,
+        "MBA-HC": 0.5
+      },
+      "normalized": {
+        "MHA": 0.58,
+        "MPH": 0.26,
+        "MSHI": 0.15,
+        "MBA-HC": 0.01
+      }
+    }
+  },
+  {
+    "candidate": "Sample_MPH_Policy_01",
+    "top_3_career_tracks": [
+      {
+        "track_id": "T07",
+        "career_track": "Health Policy,Economics & Advocacy",
+        "recommended_degree": "MPH",
+        "confidence": "High",
+        "rationale": "Health Policy,Economics & Advocacy is a strong fit because the candidate has background in indian politics,public policy,constitutional law. Their experience (3-month internship health policy think tank) and SOP clearly indicate interest in this area. Key signals:policy,legislation,advocacy,government. The recommended degree MPH aligns with both their background and stated future goals."
+      },
+      {
+        "track_id": "T05",
+        "career_track": "Public,Community & Global Health Programs",
+        "recommended_degree": "MPH",
+        "confidence": "Medium",
+        "rationale": "Public,Community & Global Health Programs is a strong fit because the candidate has background in indian politics,public policy,constitutional law. Their experience (3-month internship health policy think tank) and SOP clearly indicate interest in this area. Key signals:community health,health equity,global health,rural health. The recommended degree MPH aligns with both their background and stated future goals."
+      },
+      {
+        "track_id": "T04",
+        "career_track": "Behavioral Health & Human Services Management",
+        "recommended_degree": "MPH",
+        "confidence": "Medium",
+        "rationale": "Behavioral Health & Human Services Management is a strong fit because the candidate has background in indian politics,public policy,constitutional law. Their experience (3-month internship health policy think tank) and SOP clearly indicate interest in this area. Key signals:mental health,behavioral health,social work. The recommended degree MPH aligns with both their background and stated future goals."
+      }
+    ],
+    "recommended_degree": "MPH",
+    "degree_scores": {
+      "raw": {
+        "MHA": 7.1499999999999995,
+        "MPH": 18.15,
+        "MSHI": 0.0,
+        "MBA-HC": 1.0
+      },
+      "normalized": {
+        "MHA": 0.27,
+        "MPH": 0.69,
+        "MSHI": 0.0,
+        "MBA-HC": 0.04
+      }
+    }
+  }
+]
