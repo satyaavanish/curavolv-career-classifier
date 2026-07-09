@@ -1,7 +1,4 @@
-# Curavolv CARA Pipeline — Phase 1 Assessment
-
-**Submitted by:** Pulavarthi Satya Avanish
-**Date:** May 2025
+ 
 
 ---
 
@@ -116,7 +113,3 @@ curavolv_classifier/
 ```
 
 ---
-
-## A Note on AI Use
-
-I used AI tools to help with formatting parts of this README and to cross-check edge cases in the keyword lists. The classification logic, the four-signal scoring approach, the weighting decisions, the intent-shift override design, and the career track alignment boost are all my own reasoning and implementation. The code was written by me and reflects my understanding of the problem, not a generated solution.
